@@ -13,7 +13,7 @@ from tabulate import tabulate
 
 from config import conn, LEGITIMATE_PATH, MALICIOUS_PATH, DB_TABLE_NAME, MAX_WORKERS, FAST_MODE_SEED, \
     FAST_MODE_SAMPLE_PERCENTAGE
-from helper import load_json_file, send_request, drop_table_if_exists, load_wafs_config, print_table
+from helper import load_json_file, request_body, send_request, drop_table_if_exists, load_wafs_config, print_table
 from logger import log
 
 
@@ -176,14 +176,15 @@ class Wafs:
                             payload['method'],
                             _url + payload['url'],
                             payload['headers'],
-                            payload['data']
+                            request_body(payload)
                         ),
                         _data
                     ),
                     position=3, leave=False, total=len(_data)
                 )
             )
-        dff = pd.DataFrame(_data)
+        # Other keys of an entry are not stored: every file has to give the table the same columns
+        dff = pd.DataFrame(_data)[['method', 'url', 'headers', 'data']]
         dff['machineName'] = socket.gethostname()
         dff['DestinationURL'] = _url
         dff['WAF_Name'] = self._get_waf_name_by_url(_url)

@@ -279,6 +279,8 @@ sudo systemctl restart nginx
   use the `--fresh-run` flag in order to apply the new datasets.
 - Note: make sure your datasets folders match the malicious and legitimate folder names as in `config.py`, and in JSON
   format with requests data.
+- An entry has `method`, `url`, `headers` and `data`. For a body that is not text, add `data_b64` (the body in base64), which is sent instead of
+  `data`; keep `data` as an empty string.
 
 </details>
 

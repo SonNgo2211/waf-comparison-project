@@ -1,3 +1,4 @@
+import base64
 import os
 import random
 import sys
@@ -181,6 +182,18 @@ def send_request(_method: str, _url: str, _headers: Optional[Dict[str, str]] = N
             attempts += 1
             time.sleep(0.1 * attempts)
     return [0, False, 0.0]
+
+
+def request_body(_payload: Dict[str, Any]) -> Any:
+    """
+    Return the body of a data set entry: the bytes of the optional "data_b64" (base64), or "data" as it is.
+
+    Args:
+        _payload (Dict[str, Any]): Data set entry.
+    Returns:
+        Any: Request body data.
+    """
+    return base64.b64decode(_payload['data_b64']) if _payload.get('data_b64') else _payload['data']
 
 
 def is_table_exists(_table_name: str) -> bool:
